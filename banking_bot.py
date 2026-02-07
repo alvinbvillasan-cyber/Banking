@@ -1,5 +1,5 @@
 import streamlit as st
-from mistralai import Mistral, UserMessage, SystemMessage, AssistantMessage
+from mistralai import Mistral
 
 # Initialize Mistral AI client
 api_key = "t8D9FaLjfluImZ7qAZ7EWPd3D5TxhBen"
@@ -72,14 +72,11 @@ if user_input:
     financial products, account management, and general financial guidance. Always maintain a professional tone and be clear and concise in your responses. 
     If the query is outside banking scope, politely redirect the conversation back to banking topics."""
     
-    # Prepare messages for API call
-    messages_for_api = [SystemMessage(content=system_message)]
+    # Prepare messages for API call - use dictionaries
+    messages_for_api = [{"role": "system", "content": system_message}]
     
     for msg in st.session_state.messages:
-        if msg["role"] == "user":
-            messages_for_api.append(UserMessage(content=msg["content"]))
-        elif msg["role"] == "assistant":
-            messages_for_api.append(AssistantMessage(content=msg["content"]))
+        messages_for_api.append({"role": msg["role"], "content": msg["content"]})
     
     # Get response from Mistral AI
     with st.chat_message("assistant"):
